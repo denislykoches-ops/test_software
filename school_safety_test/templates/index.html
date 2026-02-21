@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест по безопасности в кабинете</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔒 Тест: Безопасность в кабинете</h1>
+            <p>Проверьте свои знания правил безопасности</p>
+        </header>
+
+        <div class="student-info">
+            <h2>Информация об ученике</h2>
+            <form id="studentForm">
+                <div class="form-group">
+                    <input type="text" id="name" placeholder="Имя" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="surname" placeholder="Фамилия" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="class" placeholder="Класс (например: 9А)" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="teacherEmail" placeholder="Email учителя" value="teacher@school.com" required>
+                </div>
+            </form>
+        </div>
+
+        <div class="test-container">
+            <h2>Вопросы теста</h2>
+            <div id="questions">
+                {% for q in questions %}
+                <div class="question-card" data-question="{{ loop.index0 }}">
+                    <h3>Вопрос {{ loop.index }} из {{ questions|length }}</h3>
+                    <p class="question-text">{{ q.question }}</p>
+                    <div class="options">
+                        {% for option in q.options %}
+                        <label class="option">
+                            <input type="radio" name="q{{ loop.parent.index0 }}" value="{{ loop.index0 }}">
+                            <span class="option-text">{{ option }}</span>
+                        </label>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="test-controls">
+                <button id="submitTest" class="btn-submit">Отправить результаты</button>
+            </div>
+        </div>
+
+        <div id="resultModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Результаты теста</h2>
+                <div id="resultDetails"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
